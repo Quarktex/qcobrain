@@ -118,7 +118,7 @@ rather than a matter of trust:
 
 ````
 ```src
-source: karpathy-llm-os-2026-06-23      # a stable KEY, resolved via sources/_sources.md
+source: ai-os-talk-2026-06-23      # a stable KEY, resolved via sources/_sources.md
 anchor: "## The LLM as a new OS"          # heading in the source — a coarse self-healing locator
 quote: "verbatim substring of the source file"   # ≤~300 chars; must re-resolve verbatim
 hash: 9f2a1c7b4e08                          # sha256[:12] of the source AT CAPTURE — drift detection
@@ -148,7 +148,7 @@ A single table maps each source-key to its file, hash, and real-world origin:
 ```
 | source-key | path | sha256[:12] | origin | captured | last_verified |
 |---|---|---|---|---|---|
-| karpathy-llm-os-2026-06-23 | sources/youtube/karpathy.md | 9f2a1c7b4e08 | https://youtu.be/... | 2026-06-23 | 2026-06-23 |
+| ai-os-talk-2026-06-23 | sources/youtube/ai-os-talk.md | 9f2a1c7b4e08 | https://youtu.be/... | 2026-06-23 | 2026-06-23 |
 ```
 
 Self-originated thoughts use `origin: self / {{you}}, <date>`. A relay answer (see §5) uses

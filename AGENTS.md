@@ -268,7 +268,7 @@ sourced.
 | example-source-key | sources/example.md | abc123def456 | https://origin/url | 2026-06-30 | 2026-06-30 |
 ```
 
-Source keys are kebab slugs, date-suffixed if they could collide (`karpathy-llm-os-2026-06-30`).
+Source keys are kebab slugs, date-suffixed if they could collide (`ai-os-talk-2026-06-30`).
 Self-originated thoughts use `origin: self / {{you}}, <date>`. Type-folders go in the `path` column; the
 key stays flat and stable.
 

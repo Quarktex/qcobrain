@@ -23,7 +23,7 @@ stated as fact get **dropped** — they poison the brain if persisted. When in d
 1. Identify the input and its real-world origin (a URL, a video link, "meeting {{date}}", a file path, etc.). If
    the input is a URL, fetch it. If it's a thought with no external origin, origin = `self / {{you}}, <date>`.
 2. Write the raw material to `sources/<source-key>.md`. Source-key = short kebab slug, date-suffixed if it could
-   collide (e.g. `karpathy-llm-os-2026-06-23`). Preserve text **verbatim** — this is the load-bearing copy. Keep
+   collide (e.g. `ai-os-talk-2026-06-23`). Preserve text **verbatim** — this is the load-bearing copy. Keep
    a one-line header with origin + captured date. Type-folders are allowed (`sources/youtube/`, `sources/meetings/`).
 3. Compute the hash: `shasum -a 256 sources/<source-key>.md | cut -c1-12`.
 4. Add (or update) the row in `sources/_sources.md`: `source-key | path | sha256[:12] | origin | captured | last_verified`.

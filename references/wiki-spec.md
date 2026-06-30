@@ -104,7 +104,7 @@ The registry maps each source-key to its file, hash, and real-world origin. One 
 | example-source-key | sources/example.md | abc123def456 | https://origin/url | 2026-06-23 | 2026-06-23 |
 ```
 
-- **Source keys** are kebab slugs, date-suffixed if they could collide (e.g. `karpathy-llm-os-2026-06-23`).
+- **Source keys** are kebab slugs, date-suffixed if they could collide (e.g. `ai-os-talk-2026-06-23`).
 - **Self-originated thoughts** (something you typed, no external origin) use `origin: self / {{you}}, <date>`.
 - **Type-folders are allowed** under `sources/` (`sources/youtube/`, `sources/meetings/`) — the `path` column
   records the real location; the key stays flat and stable.

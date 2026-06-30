@@ -66,7 +66,7 @@ note carries one or more fenced `src` blocks, and each block holds a `quote` tha
 
 ````
 ```src
-source: karpathy-llm-os-2026-06-23      # a key in sources/_sources.md
+source: ai-os-talk-2026-06-23      # a key in sources/_sources.md
 anchor: "## The OS Analogy"              # a coarse, self-healing locator
 quote: "the LLM is the kernel process of a new operating system"   # ≤~300 chars, verbatim
 hash: 4f9a1c2e8b07                       # sha256[:12] of the source at capture — makes drift detectable

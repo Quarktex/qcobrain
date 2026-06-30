@@ -113,8 +113,8 @@ creating. One idea per note. Third-party facts are captured as attributed `confi
 
 **Example.**
 ```
-You: capture this — <pastes a Karpathy talk transcript>
-qcobrain: Saved sources/karpathy-llm-os-2026-06-23.md (hash 4f9a1c2e8b07).
+You: capture this — <pastes a recorded talk transcript>
+qcobrain: Saved sources/ai-os-talk-2026-06-23.md (hash 4f9a1c2e8b07).
           3 atomic notes → wiki/ (each quote re-resolved verbatim).
           1 draft → inbox/ (needs-source: the "10x cost" figure has no quote yet).
           0 dropped. INDEX.md updated.

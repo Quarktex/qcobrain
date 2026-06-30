@@ -1,0 +1,71 @@
+name: provenance
+
+# qcobrain's whole promise is verifiability: every claim in wiki/ must re-resolve, verbatim, in
+# sources/. The PR template asks contributors to attest to that by hand; this workflow PROVES it
+# automatically on every pull request, so a citation can never silently drift on main.
+#
+# It runs with zero third-party actions beyond checkout/setup-python and needs no secrets — the
+# core stays dependency-free, exactly like the rest of the repo.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: cite-or-refuse + link integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      # (1) + (3): re-resolve every wiki/ src "quote" against its registered sources/ file,
+      # recompute sha256[:12] vs sources/_sources.md (fails on drift), and confirm every shipped
+      # EXAMPLE note still resolves. Deterministic, model-free, standard-library only.
+      - name: Verify provenance graph (deterministic cite-or-refuse proof)
+        run: python3 skills/verify-provenance/verify_provenance.py
+
+      # (2): a markdown link checker over the human- and agent-facing docs, so a rename never
+      # leaves a dangling [text](path) reference. External (http/mailto) and pure #anchor links
+      # are skipped; relative file links must resolve.
+      - name: Check documentation links (README · AGENTS · ARCHITECTURE · docs/ · …)
+        run: |
+          python3 - <<'PY'
+          import re, os, glob, sys
+          LINK = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
+          docs = ["README.md", "AGENTS.md", "ARCHITECTURE.md", "CONTRIBUTING.md",
+                  "SECURITY.md", "CLAUDE.md", "ETHOS.md", "CHANGELOG.md"] + sorted(glob.glob("docs/*.md"))
+          errors, checked = [], 0
+          for f in docs:
+              if not os.path.isfile(f):
+                  errors.append(f"missing doc file: {f}")
+                  continue
+              base = os.path.dirname(f)
+              text = open(f, encoding="utf-8").read()
+              text = re.sub(r'```.*?```', ' ', text, flags=re.DOTALL)  # ignore code fences
+              text = re.sub(r'`[^`]*`', ' ', text)                     # ignore inline code
+              for m in LINK.finditer(text):
+                  tgt = m.group(1).strip()
+                  if tgt.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  path = tgt.split("#", 1)[0]
+                  if not path:
+                      continue
+                  checked += 1
+                  if not os.path.exists(os.path.normpath(os.path.join(base, path))):
+                      errors.append(f"{f}: broken relative link -> {tgt}")
+          print(f"checked {checked} relative links across {len(docs)} docs")
+          for e in errors:
+              print(f"  x {e}")
+          sys.exit(1 if errors else 0)
+          PY

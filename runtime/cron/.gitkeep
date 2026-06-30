@@ -1,0 +1,11 @@
+# runtime/cron/ — FORWARD-LOOKING placeholder. NOT used in qcobrain v1 (full-kit-lean).
+#
+# v1 runs the evolution loops as on-demand SKILLS — there is no daemon, nothing scheduled.
+#   fast loop:  /review   (.claude/skills/review/SKILL.md)   — per session
+#   slow loop:  /curator  (.claude/skills/curator/SKILL.md)  — weekly
+#
+# Cron-able later: drop a scheduled-job definition here (a launchd plist, a cron entry, or a
+# CI workflow) that invokes the two skills on a schedule. The skills do not change — the gate
+# (cite-or-refuse, references/kernel.md) is identical whether a human or a cron pulls the trigger.
+#
+# See runtime/README.md for the full "skills now, daemon later" rationale.

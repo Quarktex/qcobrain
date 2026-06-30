@@ -1,0 +1,30 @@
+# qcobrain
+
+> qcobrain is an open-source, self-evolving, provenance-governed co-brain you clone into your IDE. Its one rule, applied to every write — human or autonomous — is **cite-or-refuse**: a claim enters the brain only if it traces to a verbatim quote in a real source. Sourced facts compound; unsourced ones are quarantined or refused. The whole brain is plain markdown you can read, diff, and grep — no database, no server, no lock-in.
+
+qcobrain is model-agnostic: a single file, `AGENTS.md`, lets any agent open the folder cold and operate it correctly. It is open-core — the core needs zero external services, and an optional, off-by-default layer can call remote agents whose answers still pass cite-or-refuse as attributed claims. The project is maintained by Quarktex.
+
+## Start here
+- [README](README.md): what qcobrain is, the cite-or-refuse thesis, the quick start, and the architecture at a glance.
+- [Getting started](docs/getting-started.md): a hands-on day-1 walkthrough — clone → onboard → capture → recall.
+- [AGENTS.md](AGENTS.md): the model-agnostic operating contract every agent reads first (prime directive, read order, the two loops, update cadence).
+
+## Core concepts
+- [Architecture](ARCHITECTURE.md): the four concerns — substrate, evolution, retrieval, capabilities — and why the design holds.
+- [Concepts](docs/concepts.md): cite-or-refuse, the provenance chain (sources → wiki ← inbox), the write-origin model, and the two-speed evolution loop.
+- [Provenance spec](references/wiki-spec.md): the note and source schema, src blocks, content hashes, and the grep-native INDEX.
+- [Kernel](references/kernel.md): the provenance contract that every skill inherits.
+- [Positioning](docs/positioning.md): the category qcobrain owns and who it is for.
+
+## Skills
+- [Skills reference](docs/skills.md): every skill — its triggers, inputs and outputs, and how to add your own.
+- [Capability registry](skills/INDEX.md): the index of runnable skills.
+
+## Optional
+- [Agent layer](docs/agent-layer.md): the off-by-default relay for calling remote agents, the request/response contract, and the trust boundary.
+
+## Meta
+- [Contributing](CONTRIBUTING.md): how to propose changes; the cite-or-refuse rule contributors must honor.
+- [Security](SECURITY.md): provenance integrity, what stays local, and responsible disclosure.
+- [Changelog](CHANGELOG.md): release history.
+- [License](LICENSE): MIT © 2026 Quarktex.

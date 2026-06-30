@@ -1,0 +1,19 @@
+# --- secrets / local config (never commit) ---
+.env
+.env.local
+config.json
+
+# --- derived / runtime state (regenerable; do not track) ---
+.index/
+runtime/sessions.db
+runtime/cron.state
+runtime/checkpoints/*.snapshot
+runtime/checkpoints/*.snapshot.md
+*.bak
+
+# --- OS / editor / tooling junk ---
+.DS_Store
+*.log
+__pycache__/
+node_modules/
+.claude/settings.local.json

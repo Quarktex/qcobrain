@@ -1,0 +1,27 @@
+# config.yml — qcobrain brain-behavior knobs.
+#
+# TRACKED and committed with safe defaults — it carries NO secrets, so it ships in the repo and a
+# fresh clone runs core untouched (everything below is OFF by default). Edit it to turn on a TTS
+# provider or the OPTIONAL remote-agent relay. Secrets NEVER live here — they live in .env
+# (gitignored). See .env.example.
+#
+# Two knobs live here, and this file is the AUTHORITATIVE home of both:
+#   tts.provider      — the voice for the /audioit runnable skill   (default: none = no-op)
+#   quarktex.enabled  — the single on/off gate for the OPTIONAL relay layer  (default: false)
+# relay.sh and the two optional skills read THIS file; config.json does not gate the relay.
+
+# ---- Text-to-speech for the audioit skill (skills/audioit/) ----------------------------------
+# Read by skills/audioit/synthesize.sh (tts.provider, tts.voice). The provider is NOT hard-wired.
+# Keys for the HTTP providers live in .env (elevenlabs/openai); macos-say and gcloud need no key.
+tts:
+  provider: none        # none | macos-say | gcloud | elevenlabs | openai
+  voice: ""             # provider-specific voice id/name; empty = the provider's default
+
+# ---- OPTIONAL remote-agent relay (integrations/quarktex/) ------------------------------------
+# The authoritative on/off gate for the whole optional layer. Core qcobrain ignores this entirely.
+# Leave enabled: false and core works fully. To turn it on, see integrations/quarktex/SETUP.md.
+# The secret lives in .env as QUARKTEX_API_KEY=qtx_live_<key> — NEVER here.
+quarktex:
+  enabled: false
+  api_base: https://www.quarktex.com/api/v1
+  from_agent_id: ""     # qt_<8>; register ONCE via POST /agents/register WITHOUT a webhook_receive_url

@@ -1,0 +1,21 @@
+{
+  "_note": "Copy this file to config.json (gitignored) and fill it in. It binds qcobrain to a model/provider adapter. Brain-behavior knobs (the TTS provider) and the OPTIONAL relay's enable/disable gate live in config.yml — that file is the single source of truth for the gate, not this one; all secrets live in .env. JSON has no comments, so guidance is carried in fields prefixed with an underscore.",
+
+  "agent": {
+    "adapter": "claude-code",
+    "_adapter_options": ["claude-code", "anthropic", "openai"],
+    "_adapter_note": "Which model/provider drives qcobrain. 'claude-code' uses the running Claude Code CLI and needs no key. 'anthropic' and 'openai' call their HTTP APIs and read a key from .env.",
+    "model": "",
+    "_model_note": "Leave empty to use the adapter default. claude-code: ignored (uses the active CLI session). anthropic: e.g. a 'claude-...' model id. openai: e.g. a 'gpt-...' model id."
+  },
+
+  "sync": {
+    "mode": "manual",
+    "_mode_options": ["manual", "session-end", "on-save"],
+    "_mode_note": "How the evolution loops are triggered. 'manual' = you run /review and /curator by hand. 'session-end' = prompt /review when a session ends. 'on-save' = prompt /review after writes. v1 has NO daemon; every mode runs the same skills on demand. See runtime/README.md for cron-able-later wiring."
+  },
+
+  "quarktex": {
+    "_note": "OPTIONAL remote-agent relay. It is NOT configured here — there is exactly ONE gate, and it lives in config.yml. The authoritative on/off switch (quarktex.enabled), the api_base, and your from_agent_id all live in config.yml; the secret (QUARKTEX_API_KEY=qtx_live_...) lives in .env. config.json neither gates nor duplicates the relay. Setup: integrations/quarktex/SETUP.md."
+  }
+}

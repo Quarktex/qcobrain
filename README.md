@@ -151,8 +151,10 @@ python3 -m engine.ledger commit --brain .    # seal your sources
 python3 -m engine.ledger audit  --brain .    # prove nothing drifted
 ```
 
-Under source tampering, conventional agent-memory patterns served poisoned context on **75%** of
-benchmark queries; the gate served **0%** and named every tampered source —
+Benchmarked against the **real Mem0 SDK** on the same corpus: **92% gold-fact recall (tie) with
+zero LLM calls and ~200× lower retrieval latency** — and under source tampering, Mem0 and
+flat-file memory served unverifiable context on **100%** of affected queries while the gate served
+**0%** and named every tampered source —
 [benchmark & methodology](https://github.com/Quarktex/citegate#benchmark). Design notes:
 [`references/architecture-v2.md`](references/architecture-v2.md).
 

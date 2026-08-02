@@ -1,5 +1,7 @@
 # ARCHITECTURE — how qcobrain actually works
 
+> **v0.2 note:** retrieval gained a mechanical layer — the vendored [CiteGate engine](engine/) verifies every citation deterministically at query time and keeps a Merkle tamper-evidence ledger. Design note: [references/architecture-v2.md](references/architecture-v2.md). Everything below still holds; the engine is the fast, typed path for the same contract.
+
 > The canonical design doc. `AGENTS.md` tells an agent *how to operate* the brain; this file explains
 > *why the brain is shaped the way it is* and how its parts fit together. Read it once to hold the whole
 > system in your head; the day-to-day contract lives in `references/kernel.md` and the storage schema in

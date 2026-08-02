@@ -11,8 +11,29 @@ the repo. If a line claims a behavior, the behavior exists in the tree.
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [0.2.0] — 2026-08-02
+
 ### Added
 
+- **The CiteGate engine** (`engine/`) — cite-or-refuse becomes a mechanical property of retrieval,
+  not a prompt contract. Vendored from [Quarktex/citegate](https://github.com/Quarktex/citegate)
+  (Apache-2.0, Python ≥3.10 stdlib only): BM25 + CSR provenance-graph traversal, deterministic
+  retrieval-time re-verification of every cited quote (hash + verbatim match + byte offset), typed
+  first-class refusals, trust-tier-pruned traversal, token-budgeted proof-carrying context blocks.
+  `python3 -m engine "question" --brain .`
+- **Merkle tamper-evidence ledger** (`engine/ledger.py`) — `commit` seals a hash-chained Merkle
+  snapshot of every source file; `audit` proves chain integrity and names exactly which sources
+  drifted; `prove` emits a per-source inclusion path. Retrieval proofs carry `ledger_ok` against
+  the committed root.
+- **Verified answer loop** (`engine/answer.py`) — reference implementation of retrieval-to-answer:
+  only verified blocks reach the model, answers must cite block ids or refuse (Gemini/Vertex
+  reference; `compose()` is model-agnostic).
+- **`worklog-audio` skill** (thinking + runnable) — end-of-work habit: narrate what was done in
+  layman terms and synthesize an MP3 via Google Cloud TTS (Gemini-TTS); `skills/worklog-audio/`.
+- **`references/architecture-v2.md`** — the v1-procedural → v2-engine design note, with the
+  benchmark: 75% poisoned-context served by conventional memory patterns vs 0% through the gate.
 - **CI provenance enforcement** — `.github/workflows/provenance.yml` runs on every pull request: it
   re-resolves every `wiki/` `src` quote against its registered `sources/` file, recomputes
   `sha256[:12]` against `sources/_sources.md` (failing on drift), and checks the documentation links.

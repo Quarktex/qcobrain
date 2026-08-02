@@ -128,6 +128,34 @@ New here? Start with **[docs/getting-started.md](docs/getting-started.md)**.
 
 ---
 
+## New in v0.2 — the CiteGate engine
+
+v0.1 enforced cite-or-refuse **procedurally**: the skills instructed the model to grep, read, and
+re-verify before answering — a contract that held only as long as the model followed instructions.
+v0.2 pushes that contract **into an engine**. [`engine/`](engine/) vendors
+[CiteGate](https://github.com/Quarktex/citegate) (Apache-2.0, Python stdlib only):
+
+- **deterministic retrieval-time verification** — every cited quote is re-resolved against its
+  content-hashed source at *query* time; failures come back as typed refusals
+  (`missing-source` / `hash-drift` / `quote-drift`), no LLM involved
+- **trust-tier-pruned traversal** of the provenance graph (`self > own-artifact > audit >
+  third-party`) — a sub-floor source can't even be a bridge in the path
+- **token-budgeted, proof-carrying context blocks** — each block embeds source key, byte offset,
+  source hash, quote hash
+- **Merkle tamper-evidence ledger** — `commit` seals the corpus, `audit` names exactly what
+  drifted, `prove` yields per-source inclusion proofs
+
+```bash
+python3 -m engine "what did I decide about pricing" --brain . --trust self
+python3 -m engine.ledger commit --brain .    # seal your sources
+python3 -m engine.ledger audit  --brain .    # prove nothing drifted
+```
+
+Under source tampering, conventional agent-memory patterns served poisoned context on **75%** of
+benchmark queries; the gate served **0%** and named every tampered source —
+[benchmark & methodology](https://github.com/Quarktex/citegate#benchmark). Design notes:
+[`references/architecture-v2.md`](references/architecture-v2.md).
+
 ## Architecture at a glance
 
 qcobrain has **four concerns**. The substrate is the body, the loops the metabolism, retrieval the

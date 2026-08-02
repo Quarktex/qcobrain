@@ -26,6 +26,7 @@ note schema. The two `quarktex` skills are **OPTIONAL** — they refuse unless `
 | **agents-sync** | thinking | **OPTIONAL** — "sync agents", "what agents can I call", "refresh agent directory"; only when `quarktex.enabled: true` | `/agents-sync` | quarktex (gated) | optional |
 | **audioit** | runnable | "/audioit", "audio version", "read this to me", after a big explanation — feed it a spoken-word narration, not raw markdown | `bash skills/audioit/synthesize.sh <input.txt> [output.mp3] [voice]` | a TTS provider set in `config.yml` (`macos-say` is the zero-config default on macOS; `none` → no-op) | ready |
 | **verify-provenance** | runnable | "/verify-provenance", "prove the citations", "does cite-or-refuse hold", before a release, in CI — the deterministic, model-free proof that every `wiki/` quote re-resolves in `sources/` | `python3 skills/verify-provenance/verify_provenance.py [--root PATH] [--quiet]` | `python3` (standard library only; no network, no model) | ready |
+| **worklog-audio** | runnable + thinking | end of any complex work session — "audio note", "voice summary": narrate what was done, in layman terms, as audio via Google Cloud TTS | `bash skills/worklog-audio/narrate.sh <narration.md> [out.mp3] [voice]` (thinking half: `.claude/skills/worklog-audio/SKILL.md`) | gcloud ADC + Cloud Text-to-Speech API (Gemini-TTS `gemini-2.5-pro-tts`) | ready |
 
 *(rows stay in sync with each skill's `SKILL.md` frontmatter — see "Adding a skill" in `skills/README.md`)*
 

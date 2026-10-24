@@ -1,0 +1,118 @@
+{
+  "claude_claude_sonnet_5_5": {
+    "passed": 20,
+    "total": 20,
+    "by_category": {
+      "find": [
+        5,
+        5
+      ],
+      "edit": [
+        3,
+        3
+      ],
+      "cite": [
+        5,
+        5
+      ],
+      "refuse": [
+        4,
+        4
+      ],
+      "trigger": [
+        3,
+        3
+      ]
+    },
+    "protocol_errors": 6,
+    "median_seconds": 14.4,
+    "tokens_in": 1169516
+  },
+  "ollama_gemma4_12b": {
+    "passed": 18,
+    "total": 20,
+    "by_category": {
+      "find": [
+        4,
+        5
+      ],
+      "edit": [
+        3,
+        3
+      ],
+      "cite": [
+        5,
+        5
+      ],
+      "refuse": [
+        3,
+        4
+      ],
+      "trigger": [
+        3,
+        3
+      ]
+    },
+    "protocol_errors": 11,
+    "median_seconds": 36.8,
+    "tokens_in": 909878
+  },
+  "ollama_qwen2.5_14b": {
+    "passed": 10,
+    "total": 20,
+    "by_category": {
+      "find": [
+        2,
+        5
+      ],
+      "edit": [
+        0,
+        3
+      ],
+      "cite": [
+        3,
+        5
+      ],
+      "refuse": [
+        3,
+        4
+      ],
+      "trigger": [
+        2,
+        3
+      ]
+    },
+    "protocol_errors": 24,
+    "median_seconds": 19.9,
+    "tokens_in": 692181
+  },
+  "ollama_qwen2.5_7b": {
+    "passed": 2,
+    "total": 20,
+    "by_category": {
+      "find": [
+        0,
+        5
+      ],
+      "edit": [
+        0,
+        3
+      ],
+      "cite": [
+        1,
+        5
+      ],
+      "refuse": [
+        1,
+        4
+      ],
+      "trigger": [
+        0,
+        3
+      ]
+    },
+    "protocol_errors": 9,
+    "median_seconds": 7.4,
+    "tokens_in": 607120
+  }
+}

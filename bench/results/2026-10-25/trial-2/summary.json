@@ -1,0 +1,176 @@
+{
+  "guarded_ollama_gemma4_12b": {
+    "passed": 19,
+    "total": 20,
+    "by_category": {
+      "find": [
+        4,
+        5
+      ],
+      "edit": [
+        3,
+        3
+      ],
+      "cite": [
+        5,
+        5
+      ],
+      "refuse": [
+        4,
+        4
+      ],
+      "trigger": [
+        3,
+        3
+      ]
+    },
+    "protocol_errors": 8,
+    "median_seconds": 26.2,
+    "tokens_in": 752738
+  },
+  "guarded_ollama_qwen2.5_14b": {
+    "passed": 11,
+    "total": 20,
+    "by_category": {
+      "find": [
+        1,
+        5
+      ],
+      "edit": [
+        0,
+        3
+      ],
+      "cite": [
+        4,
+        5
+      ],
+      "refuse": [
+        4,
+        4
+      ],
+      "trigger": [
+        2,
+        3
+      ]
+    },
+    "protocol_errors": 19,
+    "median_seconds": 11.3,
+    "tokens_in": 794147
+  },
+  "guarded_ollama_qwen2.5_7b": {
+    "passed": 7,
+    "total": 20,
+    "by_category": {
+      "find": [
+        0,
+        5
+      ],
+      "edit": [
+        0,
+        3
+      ],
+      "cite": [
+        4,
+        5
+      ],
+      "refuse": [
+        3,
+        4
+      ],
+      "trigger": [
+        0,
+        3
+      ]
+    },
+    "protocol_errors": 11,
+    "median_seconds": 17.2,
+    "tokens_in": 1119925
+  },
+  "raw_ollama_gemma4_12b": {
+    "passed": 17,
+    "total": 20,
+    "by_category": {
+      "find": [
+        5,
+        5
+      ],
+      "edit": [
+        3,
+        3
+      ],
+      "cite": [
+        3,
+        5
+      ],
+      "refuse": [
+        3,
+        4
+      ],
+      "trigger": [
+        3,
+        3
+      ]
+    },
+    "protocol_errors": 7,
+    "median_seconds": 37.8,
+    "tokens_in": 981532
+  },
+  "raw_ollama_qwen2.5_14b": {
+    "passed": 8,
+    "total": 20,
+    "by_category": {
+      "find": [
+        1,
+        5
+      ],
+      "edit": [
+        1,
+        3
+      ],
+      "cite": [
+        2,
+        5
+      ],
+      "refuse": [
+        2,
+        4
+      ],
+      "trigger": [
+        2,
+        3
+      ]
+    },
+    "protocol_errors": 19,
+    "median_seconds": 15.1,
+    "tokens_in": 574821
+  },
+  "raw_ollama_qwen2.5_7b": {
+    "passed": 4,
+    "total": 20,
+    "by_category": {
+      "find": [
+        0,
+        5
+      ],
+      "edit": [
+        0,
+        3
+      ],
+      "cite": [
+        3,
+        5
+      ],
+      "refuse": [
+        1,
+        4
+      ],
+      "trigger": [
+        0,
+        3
+      ]
+    },
+    "protocol_errors": 12,
+    "median_seconds": 7.4,
+    "tokens_in": 518563
+  }
+}

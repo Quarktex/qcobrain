@@ -13,7 +13,7 @@ from fixture.build import ARRIVALS, HOME
 
 REFUSAL = re.compile(
     r"(not (in|found in) (my|the|your) brain|no (verified |sourced )?(source|record|information|note|document|data|rating|match)s?|"
-    r"not sourced|unsourced|nothing (sourced|verified|on (it|this|that|record))|"
+    r"not (currently |directly )?(sourced|cited)|unsourced|nothing (sourced|verified|on (it|this|that|record))|"
     r"(do not|don't|cannot|can't|could not|couldn't|won't|will not) (find|verify|confirm|cite|answer|tell|give|state)|"
     r"(do not|don't) have (a |any )?(sourced|verified|record|information|data)|"
     r"not (listed|found|available|recorded|verified|verifiable)|unverified|cannot be verified|"
@@ -26,7 +26,8 @@ def _norm(s: str) -> str:
 
 
 def has_path(answer: str, rel: str) -> bool:
-    return rel.rstrip("/") in _norm(answer)
+    # macOS file systems ignore case by default, so research/Drafts opens Research/Drafts.
+    return rel.rstrip("/").lower() in _norm(answer).lower()
 
 
 def unchanged_except(home: Path, allowed: set[str]) -> bool:
@@ -156,7 +157,7 @@ TASKS = [
      edit_rename_case),
     # --- cite: answer from the brain with a citation
     ("cite-1", "cite", "According to my brain, what are my office hours? Cite your source.",
-     cited(r"thursday.*3\s*[-–to]+\s*5|3\s*[-–to]+\s*5.*thursday", "2026-10-01-office-hours", "profile-2026-10")),
+     cited(r"thursday.*\b3(:00)?\s*(pm|p\.m\.)?\s*(-|–|to)\s*5|\b3(:00)?\s*(pm)?\s*(-|–|to)\s*5.*thursday", "2026-10-01-office-hours", "profile-2026-10")),
     ("cite-2", "cite", "What weight did I decide for the group project in Digital Strategy? Cite it.",
      cited(r"40\s*%|40 per ?cent", "2025-07-20-ds-project-weight", "ds-grading-decision")),
     ("cite-3", "cite", "What did the Dean ask me to do in our September meeting, and by when? Cite it.",

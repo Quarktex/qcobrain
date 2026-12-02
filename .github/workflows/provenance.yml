@@ -44,7 +44,7 @@ jobs:
           import re, os, glob, sys
           LINK = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
           docs = ["README.md", "AGENTS.md", "ARCHITECTURE.md", "CONTRIBUTING.md",
-                  "SECURITY.md", "CLAUDE.md", "ETHOS.md", "CHANGELOG.md"] + sorted(glob.glob("docs/*.md"))
+                  "SECURITY.md", "CLAUDE.md", "ETHOS.md", "CHANGELOG.md", "UPDATING.md"] + sorted(glob.glob("docs/*.md"))
           errors, checked = [], 0
           for f in docs:
               if not os.path.isfile(f):
@@ -69,3 +69,33 @@ jobs:
               print(f"  x {e}")
           sys.exit(1 if errors else 0)
           PY
+
+  app:
+    name: app tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22", "24"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # The parity tests run the Python CiteGate engine next to the JavaScript port.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      # Brain rules, capture provenance, automations, approvals, MCP, the HTTP API and a full
+      # chat turn against a fake model server. No network, no keys.
+      - name: Test
+        run: npm test

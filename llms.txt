@@ -1,13 +1,15 @@
 # qcobrain
 
-> qcobrain is the co-brain that cites its sources: an open-source, self-evolving, provenance-governed second brain you clone straight into your IDE. Its core thesis is cite-or-refuse (provenance-or-silence) — every write, whether by a human or by an autonomous loop, must trace to a verbatim quote in a real source or it is structurally refused, never written as an unsourced "fact." Sourced facts compound; hallucinations get refused at the gate, so the brain grows more trustworthy instead of quietly rotting.
+> qcobrain is a second brain that cites its sources. Every answer comes from notes whose quotes re-resolve, word for word, in content-hashed source files, or qcobrain says the fact is not sourced yet. Every write, by a person, a chat model or an unattended automation, passes the same gate (cite-or-refuse), enforced in code.
 
-qcobrain is plain markdown + grep — no database, no server, no embeddings, no lock-in — so any human or model can read, diff, and `grep` the entire brain with the tools already in a terminal. It is model-agnostic by design: a single file, [AGENTS.md](AGENTS.md), lets any model open the folder cold and operate it correctly. And it is open-core — the core needs zero external services, with an optional, off-by-default agent layer (the Quarktex relay) you can delete without affecting core.
+The brain is plain markdown that any person or model can read, diff and grep. Version 0.3 adds a local app (`npx qcobrain`, a zip download, or `git clone` then `npm start`): a Quarktex-branded web interface built on OpenUI, one Connect button for models (Claude account through Claude Code, ChatGPT account through the Codex CLI, Ollama or LM Studio, or an API key), agentic loops and workflow automations, apps through the owner's own Composio key with approvals for anything that sends or changes something, and an MCP server so other AI tools use the brain under the same rules. A single file, [AGENTS.md](AGENTS.md), lets any model operate the brain correctly.
 
 ## Start here
 - [README](README.md): The human-facing overview — what a co-brain is, the architecture at a glance, the skills, and the directory layout.
 - [Getting started](docs/getting-started.md): A hands-on day-1 walkthrough — clone, onboard, capture your first source, recall a cited answer, and watch the integrity check go green.
 - [AGENTS.md](AGENTS.md): The model-agnostic operating contract — the per-session read order, the prime directive, the write protocol, and the update cadence any agent follows.
+- [Update rules](UPDATING.md): Who may write what in the brain (chat, loops, workflows, MCP clients), and what a program update may touch (never the owner's content).
+- [Loops](loops/README.md) and [workflows](workflows/README.md): The automation file formats, with schedules, triggers, write zones and approvals.
 
 ## Core concepts
 - [Architecture](ARCHITECTURE.md): How the brain is shaped — the four concerns (substrate, evolution, retrieval, capabilities) and why the design holds together.

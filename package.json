@@ -1,0 +1,90 @@
+{
+  "name": "qcobrain",
+  "version": "0.3.0",
+  "description": "A provenance-first second brain on your own machine: cite-or-refuse answers, agentic loops, workflow automations, your apps through Composio, and one-click model connection (Claude account, ChatGPT account, local models, or your own API key).",
+  "type": "module",
+  "bin": {
+    "qcobrain": "bin/qcobrain.js"
+  },
+  "exports": {
+    ".": "./app/index.js"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "start": "node bin/qcobrain.js start",
+    "test": "node --test",
+    "build:vendor": "cd vendor-src && npm install --no-audit --no-fund && npm run build",
+    "mcp": "node bin/qcobrain.js mcp",
+    "doctor": "node bin/qcobrain.js doctor"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "files": [
+    "bin/",
+    "app/",
+    "ui/",
+    "engine/",
+    "runner/",
+    "wiki/",
+    "sources/",
+    "context/",
+    "decisions/",
+    "digests/",
+    "inbox/",
+    "learnings/",
+    "log/",
+    "memory/",
+    "archives/",
+    "runtime/",
+    "loops/",
+    "workflows/",
+    "agents/",
+    "integrations/",
+    "references/",
+    "skills/",
+    ".claude/skills/",
+    "docs/",
+    "INDEX.md",
+    "intake.md",
+    "connections.md",
+    "config.yml",
+    ".env.example",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "ETHOS.md",
+    "UPDATING.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "README.md",
+    "LICENSE",
+    "llms.txt",
+    "start.command",
+    "start.sh",
+    "start.bat"
+  ],
+  "keywords": [
+    "second-brain",
+    "provenance",
+    "citations",
+    "rag",
+    "agents",
+    "mcp",
+    "automation",
+    "composio",
+    "openui",
+    "local-first"
+  ],
+  "homepage": "https://github.com/Quarktex/qcobrain#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quarktex/qcobrain.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Quarktex/qcobrain/issues"
+  },
+  "author": "Quarktex",
+  "license": "MIT"
+}

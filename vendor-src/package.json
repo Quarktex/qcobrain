@@ -1,0 +1,23 @@
+{
+  "name": "qcobrain-ui-vendor",
+  "private": true,
+  "type": "module",
+  "description": "Builds ui/vendor/openui.js + openui.css: OpenUI (thesysdev/openui, MIT) with React, bundled once so qcobrain runs with no build step and no runtime npm install.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@openuidev/react-headless": "0.20.2",
+    "@openuidev/react-lang": "1.2.0",
+    "@openuidev/react-ui": "0.20.2",
+    "@openuidev/lang-core": "1.2.0",
+    "htm": "3.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "4.5.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

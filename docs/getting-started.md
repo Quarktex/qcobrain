@@ -20,6 +20,32 @@ can't trace to a source.** Sourced facts compound; unsourced ones get refused at
 
 ---
 
+## The fast way: the app
+
+Since version 0.3 qcobrain also runs as a local app. If you just want to use it, this is the
+quickest path, and you can come back to the IDE steps below any time.
+
+1. **Start it.** `npx qcobrain` (Node.js 20.10 or newer), or download the zip and double-click
+   `start.command` (macOS) or `start.bat` (Windows), or `git clone` and `npm start`. The app opens
+   at `http://127.0.0.1:4747` and creates your brain at `~/qcobrain` (a git clone is its own
+   brain).
+2. **Connect a model.** Press **Connect a model** and pick one: your Claude account (through
+   Claude Code), your ChatGPT account (through the Codex CLI, preview), a local model (Ollama or LM
+   Studio), or an API key.
+3. **Ask.** Try "What's in my brain?". The answer cites the sample `EXAMPLE-` notes, and
+   **Checked by qcobrain** under it shows which citations verified.
+4. **Save something real.** Tell it a decision in your own words and ask it to remember. It keeps
+   your exact words as a source and writes a note that cites them.
+5. **Automate.** Open **Automations**, press **New loop**, start from the daily brief template,
+   and turn it on when you're happy with it. Add your Composio key on **Apps** to bring in Gmail,
+   Slack, GitHub and the rest; anything that sends or changes something waits in the **Inbox**.
+
+The rules every writer follows, and what updates may touch, are in
+[UPDATING.md](../UPDATING.md). The rest of this page is the IDE path, which works with or without
+the app.
+
+---
+
 ## Step 0 — Clone and open it
 
 ```bash

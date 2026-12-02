@@ -13,6 +13,82 @@ the repo. If a line claims a behavior, the behavior exists in the tree.
 
 _Nothing yet._
 
+## [0.3.0] - 2026-12-02
+
+qcobrain becomes an app you can start with one command, while the brain stays plain markdown.
+
+### Added
+
+- **The app** (`app/`, `bin/`, `ui/`). `npx qcobrain`, a downloaded zip with double-click start
+  scripts, or `git clone` then `npm start`. A local server on `127.0.0.1:4747` with a
+  Quarktex-branded web interface: chat, Connect, Apps, Automations, Inbox, Brain and Settings.
+  Works at phone width. One dependency (the Anthropic SDK, loaded only when that engine is used).
+- **Chat through OpenUI** ([thesysdev/openui](https://github.com/thesysdev/openui), MIT), vendored
+  as a prebuilt bundle (`ui/vendor/`, rebuilt with `npm run build:vendor`), so there is no build
+  step. Answers render as markdown; when a table, chart, form or follow-up buttons help, the
+  model adds an OpenUI block inside the answer, and its buttons send their question back to the
+  chat. Threads are saved in the brain's private `.qcobrain/` folder.
+- **Checked by qcobrain** under every answer and automation report: which notes it cites and
+  whether each still verifies, cited notes that a newer note replaced, and any claim that
+  something was saved when nothing was written.
+- **One Connect button for models.** Claude account (through Claude Code on this computer; the
+  sign-in stays inside Claude Code), ChatGPT account (through the Codex CLI, run apart from your
+  own Codex settings with its shell, browser and plugins off, so it reaches only the brain's
+  tools; preview), local models (Ollama, LM Studio), or an API key (Anthropic, OpenAI, Google
+  Gemini, OpenRouter, Groq, xAI, Mistral, DeepSeek, Together, or any OpenAI-compatible URL).
+  The Anthropic engine uses the official SDK with streaming, adaptive thinking and an effort
+  level, prompt caching, eager tool-input streaming with validation, and server-side refusal
+  fallback on Opus, Sonnet and Fable models.
+- **Governed tools in code** (`app/brain/governed.js`). Every model and caller (chat, loops,
+  workflows, MCP clients) goes through the same rules: paths stay in the brain, read before
+  overwrite, sources are immutable and enter only through a capture that checks the text was
+  really seen, notes are verified by CiteGate the moment they are written, nothing is deleted.
+- **CiteGate in JavaScript** (`app/brain/`): BM25 retrieval, trust-tier graph walk, verification
+  and the Merkle ledger, ported from `engine/` and tested for identical results against the
+  Python engine, including tampering cases and each other's ledger chains.
+- **Agentic loops and workflow automations** (`loops/`, `workflows/`). Markdown files with a
+  schedule (`every 30m`, `weekdays 08:00`, cron, shown in plain words in the app), folder
+  watches, brain events and webhooks.
+  Loops are agents that can iterate (`STATUS: continue`); workflows chain app, agent, tool,
+  condition, approval and notify steps with `{{step.output}}` templating (encoded data such as
+  base64 mail bodies is shortened to a placeholder in prompts, so the text budget goes to
+  readable content). Run history with a step-by-step timeline. Example automations ship
+  switched off.
+- **Apps through your own Composio key.** Search Composio's whole catalog and connect apps in
+  the Apps page (your connected apps first, then the most used), then use them in chat and
+  automations. Reading runs at once; any action that sends or changes something
+  waits for approval in the Inbox unless an automation pre-approves that exact action.
+- **Inbox**: approvals and notifications, with optional desktop notifications.
+- **MCP server**: `qcobrain mcp` (stdio) and a token-protected HTTP endpoint, so Claude Code,
+  Claude Desktop, Cursor and Codex can use the brain under the same rules. `qcobrain connect`
+  and the Settings page print the setup, naming node by its stable path so it survives node
+  upgrades.
+- **Command line**: `start`, `init`, `ask`, `search`, `verify`, `ledger`, `automations`, `run`,
+  `mcp`, `connect`, `doctor`, `update`.
+- **[UPDATING.md](UPDATING.md)**: the brain rules (who may write what, including automations) and
+  the program update rules.
+- **CI** runs the app's test suite on Node 20, 22 and 24 next to the provenance check.
+
+### Changed
+
+- With npm or the zip download, the brain lives at `~/qcobrain`, apart from the program. A git
+  clone is still its own brain. `--brain <folder>` sets up a brain in a new or empty folder and
+  refuses a folder that already holds other files.
+- Contract files (`AGENTS.md`, `CLAUDE.md`, `ETHOS.md`, `UPDATING.md`, `references/`, `skills/`,
+  `.claude/skills/`) update like Debian configuration files: replaced if you never edited them,
+  otherwise kept, with the new version written beside them as `<file>.qcobrain-new`.
+- The README is rewritten around the app; the IDE workflow and the Python engine still work as
+  before.
+
+### Security
+
+- The server binds to `127.0.0.1`, checks the Host and Origin headers, refuses cross-site
+  requests (opening one of its pages from a link elsewhere still works; its API does not),
+  requires an `x-qcobrain` header on every state-changing API call, and serves its pages with a
+  strict Content Security Policy. Keys are stored with file mode 600.
+- `web_fetch` refuses private and local network addresses, including after redirects.
+- qcobrain never collects or stores Claude.ai or ChatGPT credentials.
+
 ## [0.2.0] — 2026-08-02
 
 ### Added
@@ -137,5 +213,7 @@ plain markdown plus grep — no database, no server, no lock-in.
 - Repo hygiene: `LICENSE` (MIT), `config.example.json`, `.env.example`, `.gitignore`, and GitHub issue
   and pull-request templates.
 
-[Unreleased]: https://github.com/quarktex/qcobrain/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/quarktex/qcobrain/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Quarktex/qcobrain/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Quarktex/qcobrain/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Quarktex/qcobrain/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/Quarktex/qcobrain/releases/tag/v0.1.0

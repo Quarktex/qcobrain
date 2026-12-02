@@ -1,8 +1,9 @@
 # AGENTS.md — the operating contract for ANY agent or model
 
 **qcobrain** is the co-brain that cites its sources: an open-source, self-evolving,
-provenance-governed second brain you clone straight into your IDE. It is plain **markdown + grep** —
-no database, no server, no lock-in — and it is **model-agnostic on purpose**. Any model (Claude, GPT,
+provenance-governed second brain you clone straight into your IDE, or run as a local app with
+`npx qcobrain`. The brain is plain **markdown + grep** (no database, no lock-in; the app is an
+optional layer on top), and it is **model-agnostic on purpose**. Any model (Claude, GPT,
 Gemini, a local model, one not built yet) can open this folder cold and operate it correctly with zero
 extra onboarding. **This file is that onboarding, and it is authoritative.** Read it once, top to
 bottom, before you touch anything. If another file disagrees with this one, follow this one and flag
@@ -338,6 +339,38 @@ Before manual work, check `skills/INDEX.md` — a script may exist.
 **Rule of thumb:** if a future session — on any model — would be wrong or slower without it, write it
 down NOW, in the right place, **with a source**. A brand-new chat must be fully oriented by the first
 seven READ-ORDER files alone.
+
+---
+
+## IN THE APP: governed tools, automations and approvals
+
+When you run inside the qcobrain app (chat, a loop, a workflow step) or through its MCP server, you
+work through governed tools instead of raw file access. Everything in this file still applies, and
+the tools enforce the hardest rules in code ([UPDATING.md](UPDATING.md), Part 1). In practice:
+
+- **Search first.** `brain_search` runs CiteGate. Cite verified notes by id in square brackets, for
+  example `[2026-05-02-launch-price]`. A note listed as failing verification is never stated as
+  fact; say it cannot be verified.
+- **Saving something** is two steps. `brain_capture` the exact text (`self`: the owner's own words
+  from this chat; `web`: text from a page you fetched with `web_fetch`; `app`: text from an
+  `apps_run` result; `file`: a file already in the brain). Then `brain_write` a note in `wiki/`
+  whose `src` block uses the returned source key and hash and a quote copied word for word. The
+  tool result says whether the citation verified; if it did not, fix the note.
+- **Read before you overwrite** (`brain_read`, then `brain_write`), or use `brain_append` and
+  `brain_replace`. Sources never change, the registry only grows, and notes are archived with
+  `brain_archive`, never deleted.
+- **Apps**: `apps_search`, then `apps_tool_schema`, then `apps_run`. Reading runs at once. Anything
+  that sends or changes something returns `PENDING APPROVAL`: tell the owner it is waiting in the
+  Inbox, and never say it was done.
+- **Automations**: you may draft one with `automation_create` (or by writing `loops/<name>.md`),
+  always switched off. Tell the owner to review it and turn it on in Automations. Never write
+  `enabled: true`.
+- **Unattended runs.** In a loop or workflow nobody answers questions. Stay inside your `writes:`
+  zone, mark notes you write `origin: agent-generated`, leave owner and pinned notes alone, and end
+  with a short report. When more iterations are allowed, end with `STATUS: continue` or
+  `STATUS: done`.
+- **Never claim** you saved, sent or changed anything unless a tool result says so. qcobrain checks
+  every answer for exactly that, and prints the result under it.
 
 ---
 

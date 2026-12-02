@@ -1,10 +1,10 @@
 # Security Policy
 
-qcobrain is a local-first, provenance-governed co-brain: plain markdown + grep, no database, no server,
-and — in its core — no external service at all. That design is itself the first line of defense: the
-smaller the attack surface, the less there is to get wrong. This document covers the security properties
-that matter most, how secrets are handled, the auth model of the OPTIONAL relay, and how to report a
-vulnerability responsibly.
+qcobrain is a local-first, provenance-governed co-brain. The brain is plain markdown + grep with no
+database and, in its core, no external service at all. Version 0.3 adds an optional local app: a
+server that listens only on this computer and talks to the model provider and the apps the owner
+connects. This document covers the security properties that matter most, how secrets are handled,
+the local app, the auth model of the OPTIONAL relay, and how to report a vulnerability responsibly.
 
 ---
 
@@ -48,9 +48,14 @@ qcobrain keeps a hard wall between **configuration** (tracked, shareable, no sec
   keys, the TTS provider key, and the relay key. It is listed in [`.gitignore`](.gitignore) alongside
   `.env.local` and `config.json`.
 
+**Keys pasted into the app** (model API keys, the Composio key) are stored in the brain's
+`.qcobrain/secrets.json`, written with file mode 600. The whole `.qcobrain/` folder is gitignored by a
+`.gitignore` of its own and by the brain's `.gitignore`. Lookup order is: environment variable, then
+`.qcobrain/secrets.json`, then `.env`. The app shows only the last four characters of a stored key.
+
 Rules that protect this:
 
-- **Never commit `.env`, `.env.local`, or `config.json`.** They are gitignored — keep them that way.
+- **Never commit `.env`, `.env.local`, `config.json`, or anything in `.qcobrain/`.** They are gitignored — keep them that way.
 - **Never paste a key into `config.yml`, `config.json`, `connections.md`, a `wiki/` note, or a `sources/`
   file.** `connections.md` records *where* a credential lives (always `.env`), never the credential itself.
 - **Secrets are not knowledge.** Keys, tokens, and PII not meant for canon are on the do-not-capture
@@ -61,7 +66,40 @@ Rules that protect this:
 
 ---
 
-## 3. The relay auth model (OPTIONAL layer)
+## 3. The local app (v0.3)
+
+The app (`npx qcobrain`, `npm start`, or a start script) is a Node server for one person on one
+computer.
+
+- **Network.** It binds to `127.0.0.1` only. Every request must name this machine in its `Host`
+  header (which blocks DNS rebinding), requests with a foreign `Origin` or
+  `Sec-Fetch-Site: cross-site` are refused, and every state-changing API call must carry an
+  `x-qcobrain: 1` header, which a page on another site cannot add without a CORS preflight that
+  the server never grants. Pages are served with a strict Content Security Policy
+  (`script-src 'self'`, `frame-ancestors 'none'`).
+- **Tokens.** The MCP endpoint (`/mcp/<token>`) and webhooks (`/hooks/<name>?token=`) each use a
+  random secret stored in `.qcobrain/`. A model run through Claude Code or Codex gets a one-run MCP
+  token that stops working when the run ends.
+- **The write rules are code, not prompts.** Every tool call from every model goes through
+  `app/brain/governed.js`: no paths outside the brain, no dot-folders, no program files, sources
+  immutable, capture only of text that was really seen. See [UPDATING.md](UPDATING.md), Part 1.
+- **Outside actions need approval.** App actions that send, post, create, change or delete wait for
+  the owner in the Inbox, unless an automation's own file pre-approves that exact action.
+- **Web fetches** refuse private, loopback and link-local addresses, and re-check every redirect.
+- **Account engines.** qcobrain never collects, stores or relays Claude.ai or ChatGPT credentials.
+  Sign-in happens inside Claude Code (`claude auth login`) or Codex (`codex login`). qcobrain starts
+  Claude Code with its built-in tools switched off (`--tools ""`), only the brain's MCP tools
+  allowed, and the owner's own Claude Code settings and hooks not loaded (`--setting-sources ""`).
+  Codex runs with `--sandbox read-only`. API keys in the environment are removed from what these
+  child processes see, so they use the account sign-in.
+- **What leaves the computer.** Questions and the notes CiteGate selects go to the model provider
+  you connect (nothing, for a local model). App calls go to Composio with your key, when you set
+  one. Pages a model fetches with `web_fetch`. A version check against the npm registry at start,
+  which you can turn off with `"updates": {"check": false}` in `.qcobrain/config.json`.
+
+---
+
+## 4. The relay auth model (OPTIONAL layer)
 
 The remote-agent relay under `integrations/quarktex/` is **off by default** and gated by a single switch
 (`quarktex.enabled` in `config.yml`). Core qcobrain never touches it. When you do enable it, its security
@@ -94,7 +132,7 @@ two optional skills, and delete `QUARKTEX_API_KEY` from `.env`. Core is unaffect
 
 ---
 
-## 4. Reporting a vulnerability (responsible disclosure)
+## 5. Reporting a vulnerability (responsible disclosure)
 
 **Please do not open a public issue, PR, or discussion for a security vulnerability.** Public disclosure
 before a fix puts every user at risk.
@@ -124,13 +162,15 @@ that isn't yours while investigating.
 
 ---
 
-## 5. Scope notes
+## 6. Scope notes
 
 - **The user owns their `.env` and their data.** qcobrain is local-first; there is no qcobrain server
   collecting your knowledge. Securing the machine, the repo, and the keys in `.env` is the operator's
   responsibility.
-- **The optional relay is the only network egress in the whole project**, and only when you turn it on.
-  Everything else is files and `grep`.
+- **Network egress is opt-in.** The brain on its own is files and `grep`. The app talks to the
+  model provider you connect, to Composio if you add a key, to pages a model fetches, and to the npm
+  registry for the update check (section 3). The optional relay talks to Quarktex only when you
+  turn it on.
 - This policy covers the qcobrain repository. The relay *service* itself is operated by Quarktex; report
   issues in the qcobrain client here, and provider-side issues to Quarktex.
 

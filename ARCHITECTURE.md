@@ -352,6 +352,30 @@ the brain's reach, but it can never lower the bar for entry into canon.
 
 ---
 
+## 6. The app layer (v0.3): the same organism, with a body you can run
+
+The app is an optional layer over the same folders. It adds no new store of truth: notes, sources
+and automations stay markdown files in the brain, and the app's own state (settings, keys, chats,
+run logs, approvals) sits in the gitignored `.qcobrain/` folder.
+
+| Part | Where | What it does |
+|---|---|---|
+| Server | `app/server/` | Listens on `127.0.0.1`, serves the UI, streams chat as AG-UI events, stores threads |
+| Engines | `app/providers/` | Claude Code, Codex CLI, the Anthropic SDK, and any OpenAI-compatible API behind one interface |
+| Governed tools | `app/brain/governed.js`, `app/agent/tools.js` | The write rules as code; capture that checks the text was seen; web, apps and automation tools |
+| CiteGate (JS) | `app/brain/engine.js`, `ledger.js` | The `engine/` port: retrieval, verification, ledger, parity-tested against Python |
+| Checks | `app/agent/checks.js` | CiteGate before each answer; a citation and false-claim check after it |
+| Automations | `app/automations/` | Scheduler, folder watches, events, webhooks, loops, workflows, approvals, notifications |
+| Apps | `app/apps/composio.js` | The owner's own Composio key; read actions run, write actions wait for approval |
+| MCP | `app/mcp/server.js` | The same tools for other AI tools, over stdio and HTTP |
+| UI | `ui/` | OpenUI's chat (vendored bundle) plus the Connect, Apps, Automations, Inbox, Brain and Settings pages |
+
+The invariants below hold in the app exactly as they do by hand; the difference is that the app
+enforces them in code for every model, including small local ones. The full rule set is in
+[UPDATING.md](UPDATING.md).
+
+---
+
 ## Why it's shaped this way — the design invariants
 
 Three forces usually fight each other; qcobrain's bet is that **provenance is the connective tissue that lets

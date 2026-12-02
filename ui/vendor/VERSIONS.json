@@ -1,0 +1,9 @@
+{
+  "@openuidev/react-ui": "0.20.2",
+  "@openuidev/react-lang": "1.2.0",
+  "@openuidev/react-headless": "0.20.2",
+  "react": "19.3.1",
+  "htm": "3.1.1",
+  "lucide-react": "0.575.0",
+  "built": "2026-12-02"
+}

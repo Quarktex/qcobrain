@@ -17,3 +17,7 @@ runtime/checkpoints/*.snapshot.md
 __pycache__/
 node_modules/
 .claude/settings.local.json
+
+# --- qcobrain app state for this machine: settings, keys, chats, run logs (never commit) ---
+.qcobrain/
+*.qcobrain-new
